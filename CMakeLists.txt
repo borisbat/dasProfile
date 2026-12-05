@@ -119,7 +119,7 @@ add_custom_command(TARGET profileLuaCli POST_BUILD
     COMMENT "Staging Lua interpreter into SDK examples/profile/tests/lua"
 )
 
-set(LUAU_VERSION "0.736")
+set(LUAU_VERSION "0.748")
 FetchContent_Declare(luau_src
     GIT_REPOSITORY https://github.com/luau-lang/luau.git
     GIT_TAG ${LUAU_VERSION}
@@ -167,7 +167,7 @@ add_custom_target(stageProfileLuau ALL
 # requires a branch/tag ref — `git fetch --depth=1 <sha>` is rejected by the
 # server unless it sets uploadpack.allowAnySHA1InWant=true (GitHub does not).
 # Drop GIT_SHALLOW so the full repo is cloned and then checked out at the SHA.
-set(QUIRREL_GIT_TAG "9878c4873fb5f06b163f8d4beffcbbc1bdae38e3")
+set(QUIRREL_GIT_TAG "23067e5b4c5eb389ff6d037d49a8dac20c73cfdc")
 FetchContent_Declare(quirrel_src
     GIT_REPOSITORY https://github.com/GaijinEntertainment/quirrel.git
     GIT_TAG ${QUIRREL_GIT_TAG}
@@ -299,7 +299,7 @@ else()
     )
 endif()
 
-set(LUAJIT_GIT_TAG "1ee778a4e37122d8ca7d5733c590a47dafd6b15c")
+set(LUAJIT_GIT_TAG "3bfb8fa4ab970b36d42d108ead04e92341c49998")
 set(LUAJIT_SOURCE_DIR "${CMAKE_CURRENT_BINARY_DIR}/luajit-src")
 
 set(PROFILE_BUILD_INFO_FILE "${CMAKE_CURRENT_BINARY_DIR}/profile_build_info.txt")
