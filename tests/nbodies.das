@@ -58,10 +58,10 @@ def advance(var bodies : body[5]) {
             for (j in range(i + 1, nbodies)) {
                 var b2 : body& = unsafe(bodies[j])
                 let dx = b.x - b2.x
-                let inv_distance = inv_length(dx)
-                let mag = inv_distance * inv_distance * inv_distance
-                b.v -= dx * (b2.mass * mag)
-                b2.v += dx * (b.mass * mag)
+                let distanced = length_sq(dx)
+                let mag = 1.0 / (distanced * sqrt(distanced))
+                b.v -= (dx * b2.mass) * mag
+                b2.v += (dx * b.mass) * mag
             }
             b.x += b.v
             bodies[i] = b
