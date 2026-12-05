@@ -1,5 +1,8 @@
 options gen2
 options _comment_hygiene = true
+// the JIT lane runs under daslang's own main, which turns the persistent heap on; the AOT and
+// interpreter lanes run in the harness on the linear heap. One heap for all three lanes
+options persistent_heap = false
 // options log=true, print_var_access=true, print_ref=true
 
 require math
