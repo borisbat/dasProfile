@@ -45,7 +45,7 @@ try {
 
 function test(){
   local arr = clone t
-  t.sort(cmp)
+  arr.sort(cmp)
 }
 
 print("\"sort\", " + profile_it(10, test) + ", " + ::PROFILE_N + "\n");
