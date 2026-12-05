@@ -669,7 +669,7 @@ def private collect_startup() : table<string; array<StartupEntry>> {   // nolint
     }
     lanes |> emplace(startup_entry("DAS JIT", jitArgv, count, 0l))   //! the warm launch inside mints the DLL cache
     let exeOut = path_join(tmp, "hello")
-    let exePath = "{exeOut}.exe"   //! daslang -exe appends .exe to -output on every platform
+    let exePath = get_platform_name() == "windows" ? "{exeOut}.exe" : exeOut
     var bout : string
     let brc = run_and_capture([exe, "-exe", "-output", exeOut, helloDas], bout, 600.0)
     if (brc != 0 || !stat(exePath).is_valid) {
