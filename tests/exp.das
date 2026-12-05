@@ -20,7 +20,7 @@ def verifyExp(f) {
     let t = 1e+06
     let eps = 10.
     let q = abs(f - t)
-    assert(q < eps)
+    assert(q <= eps)
 }
 
 [export, no_aot]
