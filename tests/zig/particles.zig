@@ -1,9 +1,9 @@
 const std = @import("std");
 const profile = @import("profile.zig");
 
-const Vec3 = @Vector(4, f32); // a float3 in a 16-byte lane, as das and the C++ module keep it
+const Vec3 = [3]f32; // a float3 is three floats, 12 bytes, as a das struct field keeps it
 
-const Object = struct {
+const Object = extern struct {
     position: Vec3,
     velocity: Vec3,
 };
@@ -13,7 +13,9 @@ var objects: [count]Object = undefined;
 
 noinline fn simI(objs: []Object) void {
     for (objs) |*obj| {
-        obj.position += obj.velocity;
+        const position: @Vector(3, f32) = obj.position;
+        const velocity: @Vector(3, f32) = obj.velocity;
+        obj.position = position + velocity;
     }
 }
 
@@ -29,8 +31,8 @@ fn run(_: void) void {
 pub fn main(init: std.process.Init) !void {
     for (&objects, 0..) |*obj, i| {
         const f: f32 = @floatFromInt(i);
-        obj.position = .{ f, f + 1.0, f + 2.0, 0.0 };
-        obj.velocity = .{ 1.0, 2.0, 3.0, 0.0 };
+        obj.position = .{ f, f + 1.0, f + 2.0 };
+        obj.velocity = .{ 1.0, 2.0, 3.0 };
     }
     try profile.profile(init, "particles kinematics", run, {});
 }
